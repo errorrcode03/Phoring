@@ -19,12 +19,12 @@ const pageMeta = {
   home: {
     title: 'Phoring Café — Food, Feel, Fly',
     description:
-      'The warm AC room, the full menu, and a welcome from Phoring Café in Krishnanagar. Food, Feel, Fly.',
+      'The warm AC room, the Winter Special Menu, and a welcome from Phoring Café in Krishnanagar. Food, Feel, Fly.',
   },
   menu: {
-    title: 'Menu — Phoring Café',
+    title: 'Winter Special Menu — Phoring Café',
     description:
-      'The full Phoring Café menu: crispy cravings, burgers, sandwiches, pasta, momos, soups, Indian food, teas, coffees, mojitos, and shakes.',
+      'The Winter Special Menu at Phoring Café: crispy cravings, burgers, sandwiches, pasta, momos, soups, Indian food, teas, coffees, mojitos, and shakes.',
   },
 } as const;
 

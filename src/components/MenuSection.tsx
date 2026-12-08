@@ -63,7 +63,7 @@ export default function MenuSection() {
             <ChevronLeftIcon size={16} />
             Back to home
           </Link>
-          <span className="menu__topbar-note">Updated menu · Prices in ₹</span>
+          <span className="menu__topbar-note">Winter Special · Prices in ₹.</span>
         </div>
 
         <OpeningStatus className="menu__status" />
@@ -72,20 +72,21 @@ export default function MenuSection() {
           <div className="menu__intro" data-reveal>
             <p className="eyebrow eyebrow--light">
               <span className="eyebrow__line" aria-hidden="true" />
-              The full menu
+              Winter at Phoring.
             </p>
             <h1 id="menu-title" className="section-title section-title--light">
-              The full menu, <em>written out.</em>
+              Winter Special <em>Menu.</em>
             </h1>
             <p className="section-lede">
-              Every section and price from the café’s updated AC room menu,
-              set in plain type and grouped just as it is on the board.
+              Explore the Winter Special Menu at Phoring Café. Browse the
+              available sections and prices, set out just as they appear on the
+              menu.
             </p>
           </div>
 
           <div className="menu__stamp" aria-hidden="true" data-reveal>
             <span>Phoring Café</span>
-            <strong>AC room<br />menu</strong>
+            <strong>Winter<br />Special<br />Menu.</strong>
             <span>Food · Feel · Fly</span>
           </div>
         </div>

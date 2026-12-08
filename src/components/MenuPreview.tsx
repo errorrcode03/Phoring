@@ -24,7 +24,7 @@ export default function MenuPreview() {
             A taste of <em>the menu.</em>
           </h2>
           <p className="section-lede">
-            The AC room menu has been freshly updated — crispy cravings,
+            The Winter Special Menu gathers the café’s crispy cravings,
             burgers, pasta, momos, soups, and a long list of teas and shakes.
             The full list lives on its own page.
           </p>

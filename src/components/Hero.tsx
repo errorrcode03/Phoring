@@ -65,7 +65,7 @@ export default function Hero({ ready }: HeroProps) {
             <span className="scroll-cue__line" aria-hidden="true" />
             Scroll to the menu
           </Link>
-          <p className="hero__aside">AC room menu · Full list on the menu page</p>
+          <p className="hero__aside">Winter Special Menu · Full list on the menu page</p>
         </div>
       </div>
     </section>
