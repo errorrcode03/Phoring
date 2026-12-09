@@ -28,7 +28,8 @@ if (await exists(logo)) {
   const mark = sharp(logo).extract({ left: 328, top: 0, width: 844, height: 844 });
   await mark.clone().resize(320, 320).webp({ quality: 90 }).toFile(path.join(output, 'phoring-mark.webp'));
   await mark.clone().resize(180, 180).png().toFile(path.join(root, 'public', 'apple-touch-icon.png'));
-  await mark.clone().resize(64, 64).png().toFile(path.join(root, 'public', 'favicon.png'));
+  // A 192px square export gives search engines a larger, crisper favicon source.
+  await mark.clone().resize(192, 192).png().toFile(path.join(root, 'public', 'favicon.png'));
 } else {
   console.warn('Skipping logo derivatives: source image not found.');
 }

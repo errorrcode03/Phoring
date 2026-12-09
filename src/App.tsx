@@ -15,16 +15,31 @@ import { useRouter } from './router';
 
 const homeSections = ['home', 'visit', 'reviews'];
 
+const SITE_URL = 'https://phoringcafe.in.net';
+
+// Homepage-only site name markup. Keep this in step with the static copy in
+// index.html; the build strips it from the menu shell.
+const websiteStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Phoring Krishnanagar',
+  alternateName: ['Phoring Café', 'Phoring Cafe'],
+  url: `${SITE_URL}/`,
+};
+
+// Keep these values in step with index.html and scripts/prepare-static-routes.mjs.
 const pageMeta = {
   home: {
-    title: 'Phoring Café | Café in Krishnanagar',
+    title: 'Phoring Krishnanagar | Café in Krishnanagar',
     description:
-      'The warm AC room, the Winter Special Menu, and a welcome from Phoring Café in Krishnanagar. Food, Feel, Fly.',
+      'The warm AC room, the Winter Special Menu, and a welcome from Phoring Krishnanagar, the café in Krishnanagar. Food, Feel, Fly.',
+    path: '/',
   },
   menu: {
-    title: 'Winter Special Menu | Phoring Café, Krishnanagar',
+    title: 'Winter Special Menu | Phoring Krishnanagar',
     description:
-      'The Winter Special Menu at Phoring Café: crispy cravings, burgers, sandwiches, pasta, momos, soups, Indian food, teas, coffees, mojitos, and shakes.',
+      'The Winter Special Menu at Phoring Krishnanagar: crispy cravings, burgers, sandwiches, pasta, momos, soups, Indian food, teas, coffees, mojitos, and shakes.',
+    path: '/menu/',
   },
 } as const;
 
@@ -151,10 +166,37 @@ export default function App() {
 
   useEffect(() => {
     const meta = pageMeta[page];
+    const canonicalUrl = `${SITE_URL}${meta.path}`;
+
     document.title = meta.title;
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute('content', meta.description);
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute('content', meta.title);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute('content', meta.description);
+    document
+      .querySelector('meta[property="og:url"]')
+      ?.setAttribute('content', canonicalUrl);
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute('href', canonicalUrl);
+
+    const existingStructuredData = document.getElementById('website-structured-data');
+    if (page === 'home') {
+      if (!existingStructuredData) {
+        const structuredData = document.createElement('script');
+        structuredData.id = 'website-structured-data';
+        structuredData.type = 'application/ld+json';
+        structuredData.textContent = JSON.stringify(websiteStructuredData);
+        document.head.appendChild(structuredData);
+      }
+    } else {
+      existingStructuredData?.remove();
+    }
   }, [page]);
 
   // The loading screen locks scrolling, so direct links and page changes are
