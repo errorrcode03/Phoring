@@ -207,10 +207,6 @@ export default function Visit() {
           <h2 id="visit-title" className="section-title section-title--dark">
             Take a seat. <em>Stay a while.</em>
           </h2>
-          <p className="visit__lede">
-            Warm wood, pale walls, and a ceiling fan turning slow. This is the
-            AC room; pull up a chair and settle in.
-          </p>
           <p className="visit__hand">Good food. Better vibes.</p>
 
           <div className="details-card">
