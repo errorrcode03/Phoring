@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { menuSections, type MenuItem } from '../data/menu';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { Link } from '../router';
@@ -7,16 +7,58 @@ import OpeningStatus from './OpeningStatus';
 
 const menuSectionIds = menuSections.map((section) => `menu-${section.id}`);
 
-function MenuRow({ item }: { item: MenuItem }) {
+function ChevronDownIcon() {
   return (
-    <li className={`menu-item${item.addOn ? ' menu-item--addon' : ''}`}>
-      <div className="menu-item__line">
-        <span className="menu-item__name">{item.name}</span>
-        <span className="menu-item__dots" aria-hidden="true" />
-        <span className="menu-item__price">
-          {item.addOn && <span className="menu-item__plus" aria-hidden="true">+</span>}
-          {item.price}
+    <svg
+      viewBox="0 0 24 24"
+      width={13}
+      height={13}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+function MenuRow({ item }: { item: MenuItem }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const panelId = useId();
+
+  return (
+    <li className={`menu-item${item.addOn ? ' menu-item--addon' : ''}${isOpen ? ' is-open' : ''}`}>
+      <button
+        type="button"
+        className="menu-item__trigger"
+        aria-expanded={isOpen}
+        aria-controls={panelId}
+        onClick={() => setIsOpen((open) => !open)}
+      >
+        <span className="menu-item__line">
+          <span className="menu-item__name">{item.name}</span>
+          <span className="menu-item__dots" aria-hidden="true" />
+          <span className="menu-item__price">
+            {item.addOn && <span className="menu-item__plus" aria-hidden="true">+</span>}
+            {item.price}
+          </span>
+          <span className="menu-item__cue" aria-hidden="true">
+            <ChevronDownIcon />
+          </span>
         </span>
+      </button>
+      <div
+        id={panelId}
+        className="menu-item__panel"
+        aria-hidden={isOpen ? undefined : true}
+      >
+        <div className="menu-item__panel-inner">
+          <p className="menu-item__desc">{item.description}</p>
+        </div>
       </div>
     </li>
   );
