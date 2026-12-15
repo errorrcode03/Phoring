@@ -103,7 +103,7 @@ export default function GuestVisited() {
     >
       <span className="visit__stat-value">{total === null ? '—' : formatVisitCount(total)}</span>
       <span className="visit__stat-label">
-        Guests Visited
+        Guest Visited
         {visits.status === 'unavailable' && <span className="visit__stat-note"> Unavailable</span>}
       </span>
     </div>
