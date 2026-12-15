@@ -7,6 +7,7 @@ import MenuSection from './components/MenuSection';
 import TaglineMarquee from './components/TaglineMarquee';
 import Visit from './components/Visit';
 import Reviews from './components/Reviews';
+import RateUsOnGoogle from './components/RateUsOnGoogle';
 import Footer from './components/Footer';
 import MobileActionBar from './components/MobileActionBar';
 import { useActiveSection } from './hooks/useActiveSection';
@@ -241,6 +242,7 @@ export default function App() {
               <MenuPreview />
               <Visit />
               <Reviews />
+              <RateUsOnGoogle />
             </>
           ) : (
             <MenuSection />

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { cafe, hasCafeDetails } from '../data/cafe';
 import { Link } from '../router';
+import GuestVisited from './GuestVisited';
 import { ArrowUpRightIcon, ClockIcon, MailIcon, PhoneIcon, PinIcon } from './Icons';
 import SocialLinks from './SocialLinks';
 
@@ -96,6 +97,15 @@ const visitSlides: VisitSlide[] = [
     height: 1600,
     alt: 'A bright blue iced drink with a straw next to a Buddha statue and a blue aquarium.',
     title: 'Blue drink by the aquarium',
+    objectPosition: '50% 50%',
+  },
+  {
+    src: '/images/phoring-review-birthday.webp',
+    srcSet: '/images/phoring-review-birthday.webp 960w',
+    width: 960,
+    height: 1280,
+    alt: 'Birthday celebration setup with balloons and decorations at Phoring Café.',
+    title: 'Birthday celebration',
     objectPosition: '50% 50%',
   },
 ];
@@ -288,6 +298,8 @@ export default function Visit() {
               </div>
             )}
           </div>
+
+          <GuestVisited />
 
           <Link className="text-link text-link--dark visit__menu-link" href="/menu">
             Browse the full menu

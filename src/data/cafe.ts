@@ -1,3 +1,5 @@
+import googleListing from './google-listing.json';
+
 export type CafeHour = {
   days: string;
   time: string;
@@ -34,12 +36,31 @@ export const cafe = {
   ],
   phone: '+91 89001 92985',
   email: '',
-  mapsUrl: 'https://maps.app.goo.gl/mLBTJB7PPKhgRhrbA?g_st=ac',
+  // The café's verified Google Maps listing, resolved from the place share
+  // link to the Phoring place page (hex Place ID 0x39f92173ebdbd48f:0x4be3c1061f013fe).
+  // "!18m1!1e1" lands on the place's review dialog where Google supports it;
+  // without the review flow, Google opens the same listing (it needs no API
+  // key, Place ID, or other client-side credentials). This is the single
+  // source for the Visit address link, the Reviews links, and the Rate us
+  // section, so change it here only after checking it on Google Maps.
+  mapsUrl: googleListing.url,
   socials: [
     { label: 'Instagram', url: 'https://www.instagram.com/cafe_phoring/' },
     { label: 'Facebook', url: 'https://www.facebook.com/phoring63/' },
   ] as CafeSocial[],
 };
+
+/**
+ * The single verified Google Maps listing used by the Visit address, the
+ * Reviews links, the RATE US button, and the Rate us on Google QR code.
+ */
+export const googleListingUrl = cafe.mapsUrl;
+
+/** Attributes for external listing links, kept identical everywhere. */
+export const externalListingLink = {
+  target: '_blank',
+  rel: 'noopener noreferrer',
+} as const;
 
 export const hasCafeDetails =
   cafe.addressLines.length > 0 ||

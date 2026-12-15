@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { FocusEvent } from 'react';
 import { googleReviews } from '../data/reviews';
 import type { GoogleReview } from '../data/reviews';
+import { externalListingLink } from '../data/cafe';
 import { ArrowUpRightIcon, StarIcon } from './Icons';
 
 const AUTOPLAY_INTERVAL_MS = 4000;
@@ -148,7 +149,7 @@ export default function Reviews() {
         <div className="reviews__head">
           <div className="reviews__intro" data-reveal>
             <p className="eyebrow">
-              <span className="eyebrow__line" />
+              <span className="eyebrow__line" aria-hidden="true" />
               Guest notes
             </p>
             <h2 id="reviews-title" className="section-title section-title--light">
@@ -172,7 +173,15 @@ export default function Reviews() {
 
               <div className="reviews__card-rating">
                 <div className="reviews__source">
-                  <span className="reviews__source-mark" aria-hidden="true">G</span>
+                  <img
+                    className="reviews__source-mark"
+                    src="/images/google-g.webp"
+                    width="128"
+                    height="128"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
                   Google rating
                 </div>
 
@@ -280,8 +289,7 @@ export default function Reviews() {
             <a
               className="text-link reviews__empty-link"
               href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...externalListingLink}
               aria-label={mapsLinkLabel}
             >
               Read on Google

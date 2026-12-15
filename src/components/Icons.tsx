@@ -42,6 +42,15 @@ export function ArrowUpRightIcon(props: IconProps) {
   );
 }
 
+export function ArrowDownRightIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M7 7 17 17" />
+      <path d="M17 8v9H8" />
+    </Icon>
+  );
+}
+
 export function ArrowUpIcon(props: IconProps) {
   return (
     <Icon {...props}>

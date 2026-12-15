@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build && node scripts/prepare-static-routes.mjs",
+    "build": "tsc --noEmit && tsc -p tsconfig.worker.json && node scripts/prepare-qr.mjs && vite build && node scripts/prepare-static-routes.mjs && wrangler deploy --dry-run --outdir .wrangler/dry-run",
     "preview": "vite preview --host 127.0.0.1",
-    "prepare:images": "node scripts/prepare-images.mjs"
+    "prepare:images": "node scripts/prepare-images.mjs",
+    "prepare:qr": "node scripts/prepare-qr.mjs",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply phoring-visits --remote",
+    "db:migrate:local": "wrangler d1 migrations apply phoring-visits --local"
   },
   "dependencies": {
     "@fontsource-variable/caveat": "^5.2.5",
@@ -17,11 +21,14 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.4.1",
+    "qrcode": "^1.5.4",
     "sharp": "^0.34.1",
     "typescript": "^5.8.3",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "wrangler": "^4.173.1"
   }
 }

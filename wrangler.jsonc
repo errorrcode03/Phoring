@@ -1,8 +1,26 @@
 {
-  "name": "green-shape-d5ab",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "green-shape-d5ab",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"not_found_handling": "single-page-application"
+	},
+	// The site is a static build plus one small Worker (worker/index.ts) that
+	// counts lifetime visitor sessions in D1. Requests that do not match a known
+	// API path are answered with the static assets.
+	"main": "worker/index.ts",
+	// D1 databases are SQLite by default.
+	"d1_databases": [
+		{
+			"binding": "VISIT_COUNTER",
+			"database_name": "phoring-visits",
+			"database_id": "21ba5e86-6da9-489b-affc-a23193be854f",
+			"migrations_dir": "migrations"
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
 }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useRouter } from '../router';
+import { externalListingLink, googleListingUrl } from '../data/cafe';
 import { ArrowDownIcon, ArrowUpRightIcon, CloseIcon } from './Icons';
 
 const links = [
@@ -8,6 +9,16 @@ const links = [
   { id: 'visit', label: 'Visit', href: '/#visit', page: 'home' },
   { id: 'reviews', label: 'Reviews', href: '/#reviews', page: 'home' },
 ] as const;
+
+/**
+ * The call to action in the main navigation. It shares the canonical listing
+ * URL and external-link settings with the QR code in the Google review section.
+ */
+const rateLink = {
+  label: 'RATE US',
+  href: googleListingUrl,
+  ariaLabel: 'Rate Phoring Café on Google and open the listing in a new tab',
+} as const;
 
 type HeaderProps = {
   activeSection: string;
@@ -115,6 +126,14 @@ export default function Header({
               {link.label}
             </Link>
           ))}
+          <a
+            className="site-nav__link"
+            href={rateLink.href}
+            {...externalListingLink}
+            aria-label={rateLink.ariaLabel}
+          >
+            {rateLink.label}
+          </a>
         </nav>
 
         <button
@@ -184,6 +203,17 @@ export default function Header({
                 <ArrowUpRightIcon size={22} />
               </Link>
             ))}
+            <a
+              className="mobile-nav__external-link"
+              href={rateLink.href}
+              {...externalListingLink}
+              aria-label={rateLink.ariaLabel}
+              onClick={closeMobileNav}
+            >
+              <span className="mobile-nav__index" aria-hidden="true">05</span>
+              <span>{rateLink.label}</span>
+              <ArrowUpRightIcon size={22} />
+            </a>
           </nav>
 
           <div className="mobile-nav__foot">

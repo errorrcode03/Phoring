@@ -1,6 +1,8 @@
 node_modules/
 dist/
 temp-preview/
+.wrangler/
+.dev.vars
 *.local
 .DS_Store
 Thumbs.db

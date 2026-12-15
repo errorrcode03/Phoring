@@ -1,5 +1,5 @@
 import sharp from 'sharp';
-import { access, copyFile, mkdir } from 'node:fs/promises';
+import { access, copyFile, mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -79,6 +79,40 @@ for (const [name, file] of visitPhotos) {
       .webp({ quality: 82, effort: 5 })
       .toFile(path.join(output, `phoring-visit-${name}-${size}.webp`));
   }
+}
+
+// Official Google brand assets, downloaded unchanged from Google's own static
+// asset host (https://www.gstatic.com/images/branding/). The files in
+// scripts/google-assets are the originals, so this step needs no network access;
+// it only writes the PNG copies the site serves. Do not redraw or recolour them.
+const googleAssets = [
+  ['googleg_standard_color_128dp.png', 'google-g.png'],
+  ['googlelogo_color_272x92dp.png', 'google-logo.png'],
+];
+
+for (const [original, served] of googleAssets) {
+  const source = path.join(root, 'scripts', 'google-assets', original);
+
+  if (!(await exists(source))) {
+    console.warn(`Skipping ${served}: original Google asset not found.`);
+    continue;
+  }
+
+  await copyFile(source, path.join(output, served));
+}
+
+for (const name of ['google-g', 'google-logo']) {
+  const input = path.join(output, `${name}.png`);
+
+  if (!(await exists(input))) {
+    console.warn(`Skipping ${name}.webp: PNG not found.`);
+    continue;
+  }
+
+  // Lossless keeps the logo edges and brand colours exact.
+  await sharp(await readFile(input)).webp({ lossless: true, effort: 6 }).toFile(
+    path.join(output, `${name}.webp`),
+  );
 }
 
 console.log('Prepared web images in public/images');

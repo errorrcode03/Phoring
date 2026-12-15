@@ -770,6 +770,26 @@ p {
    Responsive foundations
    --------------------------------------------------------------- */
 
+@media (max-width: 1180px) and (min-width: 961px) {
+  .site-header__inner {
+    gap: 18px;
+  }
+
+  .site-nav {
+    gap: 2px;
+  }
+
+  .site-nav__link {
+    padding: 12px 10px;
+  }
+
+  .site-nav__link::after {
+    right: 10px;
+    left: 10px;
+  }
+
+}
+
 @media (max-width: 960px) {
   :root {
     --header-h: 72px;

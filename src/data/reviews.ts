@@ -1,3 +1,5 @@
+import { googleListingUrl } from './cafe';
+
 export type GoogleReview = {
   /** Stable identifier used as a React key. */
   id: string;
@@ -26,7 +28,10 @@ export type GoogleReviewsData = {
   isLive: boolean;
   /** ISO date of a non-live snapshot. Omitted when the data is live. */
   checkedOn?: string;
-  /** Public Google Maps listing used for attribution and source links. */
+  /**
+   * Public Google Maps listing used for attribution and source links. Left
+   * empty here so it can never drift from the verified listing in cafe.ts.
+   */
   listingUrl: string;
   /** Visible description of how the selection was assembled. */
   selectionLabel?: string;
@@ -35,7 +40,9 @@ export type GoogleReviewsData = {
 };
 
 /**
- * Static Google review data for the Reviews section.
+ * Static Google review data for the Reviews section. The listing URL comes from
+ * the verified Google Maps listing in `cafe.ts`; every Google Maps link on the
+ * site points at that one place.
  *
  * The 4.2 rating and 34-review count are a dated snapshot of the public Google
  * Maps listing checked on 6 December 2026. The ten positive comments below are
@@ -52,7 +59,7 @@ export const googleReviews: GoogleReviewsData = {
   reviewCount: 34,
   isLive: false,
   checkedOn: '2026-12-06',
-  listingUrl: 'https://maps.app.goo.gl/7roK5rz2hF9aEPn79',
+  listingUrl: googleListingUrl,
   selectionLabel: 'A selection of positive Google reviews',
   reviews: [
     {

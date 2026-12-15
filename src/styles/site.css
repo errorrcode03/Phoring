@@ -1163,6 +1163,55 @@
   color: var(--turmeric);
 }
 
+/* Compact stat tile: espresso ground, cream total, amber label. It sits below
+   the Café details card, so it reads as part of the same information block. */
+.visit__stat {
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+  margin-top: 14px;
+  padding: 14px clamp(16px, 2vw, 20px);
+  border-radius: 6px;
+  background: var(--espresso);
+  color: var(--cream);
+  box-shadow: 0 18px 36px rgba(36, 27, 20, 0.12);
+}
+
+.visit__stat-value {
+  flex: none;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.6vw, 2.1rem);
+  font-weight: 520;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.visit__stat-label {
+  color: var(--amber);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.visit__stat-label,
+.visit__stat-note {
+  display: inline;
+}
+
+.visit__stat-note {
+  color: rgba(247, 235, 209, 0.48);
+  letter-spacing: 0.08em;
+}
+
+.visit__stat[data-status='loading'] .visit__stat-value,
+.visit__stat[data-status='unavailable'] .visit__stat-value {
+  color: rgba(247, 235, 209, 0.4);
+}
+
 .visit__menu-link {
   margin-top: 25px;
 }
@@ -1376,20 +1425,14 @@
 }
 
 .reviews__source-mark {
-  display: inline-grid;
+  display: block;
   width: 22px;
   height: 22px;
   flex: none;
-  place-items: center;
+  padding: 3px;
   border-radius: 50%;
   background: var(--cream);
-  color: var(--espresso-deep);
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 650;
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: none;
+  object-fit: contain;
 }
 
 .reviews__rating-row {
@@ -1718,6 +1761,120 @@
 }
 
 /* ---------------------------------------------------------------
+   A moment at Phoring? (Google review section)
+   --------------------------------------------------------------- */
+
+.rate-us {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(66px, 8vw, 110px) 0;
+  border-top: 1px solid rgba(247, 235, 209, 0.08);
+  background: var(--espresso);
+  color: var(--cream);
+}
+
+.rate-us::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 92% 6%, rgba(233, 155, 69, 0.09), transparent 36%),
+    radial-gradient(ellipse at 6% 98%, rgba(108, 72, 47, 0.16), transparent 42%);
+  pointer-events: none;
+}
+
+.rate-us__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.rate-us__head {
+  display: flex;
+  max-width: 34rem;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rate-us__title {
+  margin-top: 0;
+}
+
+.rate-us__lede {
+  margin-top: 1.2rem;
+  color: var(--muted);
+  font-size: clamp(0.98rem, 1.1vw, 1.06rem);
+  line-height: 1.75;
+}
+
+/* The entrance animation lives here; the card itself holds no transform so
+   hovering the QR link cannot break the image link's containing block. */
+.rate-us__deco {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: clamp(34px, 4.6vw, 54px);
+}
+
+.rate-us__card {
+  display: flex;
+  width: clamp(244px, 24vw, 300px);
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(18px, 2.4vw, 26px) clamp(18px, 2.4vw, 26px) clamp(16px, 2vw, 20px);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.rate-us__google-logo {
+  width: clamp(92px, 8.6vw, 108px);
+  height: auto;
+}
+
+.rate-us__qr {
+  display: block;
+  width: min(100%, 216px);
+  margin-top: clamp(16px, 2vw, 22px);
+  border-radius: 3px;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.rate-us__qr:hover {
+  transform: translateY(-2px);
+}
+
+/* The cream card sits on the espresso section, so the focus ring switches to
+   cream to stay visible. */
+.rate-us__qr:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+.rate-us__qr-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rate-us__qr-caption {
+  margin-top: clamp(14px, 1.8vw, 18px);
+  color: var(--ink-soft);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.rate-us__link {
+  margin-top: clamp(24px, 3vw, 32px);
+}
+
+/* ---------------------------------------------------------------
    Footer
    --------------------------------------------------------------- */
 
@@ -2021,6 +2178,10 @@
 }
 
 @media (max-width: 880px) {
+  .rate-us__card {
+    width: clamp(232px, 58vw, 276px);
+  }
+
   .reviews__card-top {
     flex-direction: column;
     gap: 22px;
@@ -2369,6 +2530,22 @@
 
   .reviews__empty-link {
     margin-left: 0;
+  }
+
+  .rate-us {
+    padding: 58px 0 66px;
+  }
+
+  .rate-us__head {
+    max-width: 26rem;
+  }
+
+  .rate-us__card {
+    padding: 18px 18px 15px;
+  }
+
+  .rate-us__qr {
+    width: min(100%, 196px);
   }
 
   .site-footer__top {
